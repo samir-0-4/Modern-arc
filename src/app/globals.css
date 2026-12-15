@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/animations.css";
+
+@theme inline {
+  --font-display: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest: var(--color-forest);
+  --color-forest-elevated: var(--color-forest-elevated);
+  --color-charcoal: var(--color-charcoal);
+  --color-offwhite: var(--color-offwhite);
+  --color-offwhite-deep: var(--color-offwhite-deep);
+  --color-white: var(--color-white);
+  --color-gold: var(--color-gold);
+  --color-gold-hover: var(--color-gold-hover);
+  --color-bronze: var(--color-bronze);
+  --color-steel: var(--color-steel);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-dark: var(--color-border-dark);
+  --color-border-dark-strong: var(--color-border-dark-strong);
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-error: var(--color-error);
+  --color-error-bg: var(--color-error-bg);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-offwhite);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--color-offwhite);
+    color: var(--color-charcoal);
+    line-height: 1.62;
+  }
+
+  /* Ensure accessible focus outlines everywhere without removing keyboard visibility */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Fluid Editorial Typography Helpers */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.625rem, 5.4vw, 6rem);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -0.03em;
+}
+
+.type-page {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.4vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+
+.type-section {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.1vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.09;
+  letter-spacing: -0.02em;
+}
+
+.type-subheading {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.75vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+.type-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 0.78vw, 0.8125rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip to content accessibility link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-forest);
+  color: var(--color-offwhite);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-button);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  transition: top 180ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+}

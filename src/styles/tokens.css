@@ -1,0 +1,47 @@
+:root {
+  /* Core Brand Surfaces */
+  --color-forest: #14231f;
+  --color-forest-elevated: #1b2d28;
+  --color-charcoal: #202221;
+  --color-offwhite: #f5f3ee;
+  --color-offwhite-deep: #ece9e1;
+  --color-white: #ffffff;
+
+  /* Accent & Supporting Tones */
+  --color-gold: #c39a58;
+  --color-gold-hover: #d1aa6b;
+  /* Accessible contrast bronze for small text and rules on Warm Off-White (#F5F3EE) */
+  --color-bronze: #825e25;
+  --color-steel: #b5b8b3;
+  --color-muted: #626b65;
+
+  /* Structural Rules & Hairlines */
+  --color-border: #d9dcd5;
+  --color-border-strong: #c2c6bd;
+  --color-border-dark: rgba(245, 243, 238, 0.16);
+  --color-border-dark-strong: rgba(245, 243, 238, 0.28);
+
+  /* Status Colors (Muted to sit naturally inside the palette) */
+  --color-success: #1f5c43;
+  --color-success-bg: #e8f2ec;
+  --color-error: #8f2d26;
+  --color-error-bg: #faecea;
+
+  /* Layout & Spacing */
+  --container-max: 90rem; /* 1440px */
+  --gutter-x: clamp(1.25rem, 4.5vw, 5rem);
+  --header-height: 4.75rem;
+
+  /* Motion Timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-subtle: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-micro: 200ms;
+  --duration-standard: 360ms;
+  --duration-entrance: 700ms;
+
+  /* Border Radii */
+  --radius-sharp: 0px;
+  --radius-button: 2px;
+  --radius-control: 4px;
+  --radius-assistant: 6px;
+}

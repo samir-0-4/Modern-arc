@@ -1,0 +1,67 @@
+name: Deploy Modern-Arc to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export for GitHub Pages
+        run: npm run build:pages
+        env:
+          NEXT_PUBLIC_SITE_URL: https://samir-0-4.github.io/Modern-arc
+          NEXT_PUBLIC_BASE_PATH: /Modern-arc
+          NEXT_PUBLIC_ALLOW_INDEXING: ${{ vars.NEXT_PUBLIC_ALLOW_INDEXING || 'false' }}
+          NEXT_PUBLIC_PREVIEW_MODE: "false"
+          NEXT_PUBLIC_CONTACT_PHONE: ${{ vars.NEXT_PUBLIC_CONTACT_PHONE || '' }}
+          NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER || '' }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL || '' }}
+          NEXT_PUBLIC_OFFICE_ADDRESS: ${{ vars.NEXT_PUBLIC_OFFICE_ADDRESS || '' }}
+          NEXT_PUBLIC_OFFICE_LOCATION: ${{ vars.NEXT_PUBLIC_OFFICE_LOCATION || '' }}
+          NEXT_PUBLIC_MAPS_URL: ${{ vars.NEXT_PUBLIC_MAPS_URL || '' }}
+          NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORM_ENDPOINT || '' }}
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

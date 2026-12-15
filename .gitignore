@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+.api-export-stash/
+next-env.d.ts
+
+# Testing & QA
+playwright-report/
+test-results/
+blob-report/
+
+# Environment
+.env
+.env*.local
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
